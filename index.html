@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Mí | Mi Primera Web</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f4f4f9;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      color: #2c3e50;
+      border-bottom: 2px solid #2c3e50;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+
+    p { margin: 10px 0; }
+
+    ul {
+      background: white;
+      padding: 18px 38px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.95rem;
+      color: #777;
+    }
+
+    .foto-perfil {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255,255,255,0.9);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      margin-bottom: 14px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: white;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin: 0 0 20px 0;
+
+      box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+
+    .menu {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-item {
+      position: relative;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+
+      padding: 10px 12px;
+      border-radius: 10px;
+
+      font-weight: 650;
+      color: #2c3e50;
+
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(44, 62, 80, 0.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 6px;
+      height: 2px;
+      background: #2c3e50;
+      border-radius: 999px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+      opacity: 0.7;
+    }
+
+    .nav-item:hover::after { transform: scaleX(1); }
+
+    .nav-item.active {
+      background: #2c3e50;
+      color: white;
+      box-shadow: 0 14px 24px rgba(44,62,80,0.28);
+    }
+
+    .nav-item.active::after {
+      background: white;
+      opacity: 0.9;
+      transform: scaleX(1);
+    }
+
+    /* Language switch: FIXED top-right */
+    .lang-switch-fixed {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .flag-btn {
+      border: 1px solid rgba(0,0,0,0.12);
+      background: white;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 650;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.10);
+    }
+
+    .flag-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(44,62,80,0.05);
+    }
+
+    .flag-btn.active {
+      background: #2c3e50;
+      color: white;
+      border-color: #2c3e50;
+    }
+
+    /* Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Blocks / cards */
+    .block {
+      background: white;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+    }
+
+    /* CV */
+    .cv-header { margin-bottom: 10px; }
+    .cv-subtitle { margin-top: -6px; color: #5b6773; }
+
+    .cv-role {
+      padding: 12px 0;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .cv-role:first-child { border-top: none; }
+    .cv-role-top h4 { margin: 0; }
+
+    .cv-meta {
+      display: block;
+      font-size: 0.95rem;
+      color: #6b7785;
+      margin-top: 4px;
+    }
+
+    .cv-list {
+      background: transparent;
+      box-shadow: none;
+      padding: 10px 0 0 18px;
+      margin: 0;
+    }
+
+    .chips {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: transparent;
+      box-shadow: none;
+      margin: 0;
+    }
+
+    .chips li {
+      background: #f1f3f5;
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    .cv-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+      filter: brightness(0.98);
+    }
+
+    .btn-primary {
+      background: #2c3e50;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #f1f3f5;
+      color: #2c3e50;
+    }
+
+    /* Hobbies */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .img-card {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    /* YouTube embed responsive */
+    .video-embed {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Contact */
+    .contacto { text-align: center; padding: 26px 0 10px; }
+
+    .boton-linkedin {
+      display: inline-block;
+      background-color: #0077b5;
+      color: white;
+      padding: 12px 22px;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: background-color 0.25s ease, transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    .boton-linkedin:hover {
+      background-color: #005582;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    /* Responsive */
+    @media (max-width: 560px) {
+      body { padding: 14px; }
+      header { padding: 1.6rem; }
+      .navbar { top: 56px; } /* deja hueco para las banderas arriba */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Flags fixed always top-right -->
+  <div class="lang-switch-fixed" aria-label="Selector de idioma">
+    <button class="flag-btn" id="btn-es" type="button" title="Español">🇪🇸 ES</button>
+    <button class="flag-btn" id="btn-en" type="button" title="English">🇬🇧 EN</button>
+  </div>
+
+  <header>
+    <img src="FotoPerfil.jpeg" alt="Foto de Borja" class="foto-perfil" />
+    <h1 data-i18n="header_title">¡Hola! Soy Borja Sáenz de Santa María</h1>
+    <p data-i18n="header_subtitle">Bienvenido a mi rincón en internet.</p>
+  </header>
+
+  <nav class="navbar" aria-label="Navegación principal">
+    <div class="menu">
+      <button class="nav-item active" data-tab="intro" type="button" data-i18n="nav_home">Inicio</button>
+      <button class="nav-item" data-tab="cv" type="button" data-i18n="nav_cv">CV</button>
+      <button class="nav-item" data-tab="aficiones" type="button" data-i18n="nav_hobbies">Aficiones</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- INTRO -->
+    <section id="intro" class="tab-panel active">
+      <div class="block">
+        <h2 data-i18n="intro_title">¿Quién soy?</h2>
+        <p data-i18n="intro_text">
+          Aquí puedes escribir una breve descripción sobre ti, tus pasiones y lo que estás aprendiendo ahora mismo.
+        </p>
+      </div>
+
+      <div class="block">
+        <h2 data-i18n="skills_title">Mis habilidades</h2>
+        <ul>
+          <li data-i18n="skill_1">Aprendizaje rápido</li>
+          <li data-i18n="skill_2">Entusiasta de la tecnología</li>
+          <li data-i18n="skill_3">Resolución de problemas</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section id="cv" class="tab-panel">
+      <div class="block cv-header">
+        <h2 data-i18n="cv_title">Currículum</h2>
+        <p class="cv-subtitle" data-i18n="cv_subtitle">
+          Ingeniero Industrial · Proyectos de Energías Renovables · Hidrógeno Verde y e-Metanol
+        </p>
+
+        <!-- Download PDF button -->
+        <div class="cv-actions">
+          <!-- Deja un archivo "cv.pdf" en la misma carpeta que index.html -->
+          <a class="btn btn-primary" href="cv.pdf" download data-i18n="cv_download_btn">Descargar CV (PDF)</a>
+          <!-- Extra opcional: abrir en nueva pestaña -->
+          <a class="btn btn-secondary" href="cv.pdf" target="_blank" rel="noopener noreferrer" data-i18n="cv_open_btn">Abrir PDF</a>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 data-i18n="cv_profile_title">Perfil</h3>
+        <p data-i18n="cv_profile_p1">
+          Ingeniero Industrial especializado en combustibles renovables, con más de 4 años de experiencia en el desarrollo y gestión de proyectos industriales de Hidrógeno Verde y e-Metanol en España.
+        </p>
+        <p data-i18n="cv_profile_p2">
+          Experiencia a lo largo de todo el ciclo de vida del proyecto: desde desarrollo greenfield hasta Ready-to-Build, incluyendo tramitación, coordinación FEED, due diligences (técnica, ESG, mercado y legal) y estrategia de negocio.
+        </p>
+      </div>
+
+      <div class="block">
+        <h3 data-i18n="cv_exp_title">Experiencia</h3>
+
+        <div class="cv-role">
+          <div class="cv-role-top">
+            <h4 data-i18n="cv_role1_title">Business Development Manager</h4>
+            <span class="cv-meta" data-i18n="cv_role1_meta">Reolum Renovables SL · Madrid, España · Sep 2024 – Presente</span>
+          </div>
+          <ul class="cv-list">
+            <li data-i18n="cv_role1_b1">Reporto al CEO con actualizaciones estructuradas sobre pipeline, hitos y decisiones clave.</li>
+            <li data-i18n="cv_role1_b2">Impulso proyectos greenfield hasta Ready-to-Build, incluyendo FEED y coordinación de due diligences.</li>
+            <li data-i18n="cv_role1_b3">Gestión de portfolio: presupuestos, planning, riesgos y oportunidades en fases tempranas.</li>
+            <li data-i18n="cv_role1_b4">Análisis de mercado y regulación (RFNBO/RED III, FuelEU Maritime, ETS) para marítimo, aviación y química.</li>
+          </ul>
+        </div>
+
+        <div class="cv-role">
+          <div class="cv-role-top">
+            <h4 data-i18n="cv_role2_title">Project Manager</h4>
+            <span class="cv-meta" data-i18n="cv_role2_meta">Reolum Renovables SL · Madrid, España · Ene 2023 – Sep 2024</span>
+          </div>
+          <ul class="cv-list">
+            <li data-i18n="cv_role2_b1">Project Manager de La Robla Green: proyecto integrado de H₂ verde y e-Metanol (140 kt/año).</li>
+            <li data-i18n="cv_role2_b2">Desarrollo desde concepto hasta Ready-to-Build: tramitación, FEED e interfaces con consultores.</li>
+            <li data-i18n="cv_role2_b3"><strong>Logro:</strong> obtención de AAIs para plantas de H₂ y e-Metanol en 10 meses.</li>
+          </ul>
+        </div>
+
+        <div class="cv-role">
+          <div class="cv-role-top">
+            <h4 data-i18n="cv_role3_title">Project Development</h4>
+            <span class="cv-meta" data-i18n="cv_role3_meta">Reolum Renovables SL · Madrid, España · Sep 2021 – Ene 2023</span>
+          </div>
+          <ul class="cv-list">
+            <li data-i18n="cv_role3_b1">Apoyo al desarrollo de una planta de biomasa: site screening, coordinación de consultores y dev budget.</li>
+            <li data-i18n="cv_role3_b2"><strong>Logro:</strong> contribución a la adjudicación de 46,1 MW en la subasta de MITECO.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 data-i18n="cv_edu_title">Formación</h3>
+        <ul class="cv-list">
+          <li data-i18n="cv_edu_1"><strong>Máster Habilitante en Ingeniería Industrial (Organización Industrial)</strong> — UPM (ETSII), Madrid (2019–2021)</li>
+          <li data-i18n="cv_edu_2"><strong>Grado en Tecnologías Industriales</strong> — UPM (ETSII), Madrid (2015–2019)</li>
+          <li data-i18n="cv_edu_3"><strong>Programme Grande École (Low-Carbon Energy Systems)</strong> — Arts et Métiers ParisTech (ENSAM), París (2021)</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3 data-i18n="cv_skills_title">Skills &amp; Expertise</h3>
+        <ul class="chips">
+          <li data-i18n="chip_1">Hidrógeno Verde</li>
+          <li data-i18n="chip_2">e-Metanol</li>
+          <li data-i18n="chip_3">Permitting (ES/EU)</li>
+          <li data-i18n="chip_4">Coordinación FEED</li>
+          <li data-i18n="chip_5">Due diligences</li>
+          <li data-i18n="chip_6">Project controls</li>
+          <li data-i18n="chip_7">RFNBO / RED III</li>
+          <li data-i18n="chip_8">FuelEU Maritime</li>
+          <li data-i18n="chip_9">ETS</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3 data-i18n="cv_lang_title">Idiomas</h3>
+        <ul class="cv-list">
+          <li data-i18n="cv_lang_1">Español — Nativo</li>
+          <li data-i18n="cv_lang_2">Inglés — Bilingüe</li>
+          <li data-i18n="cv_lang_3">Francés — Intermedio</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AFICIONES -->
+    <section id="aficiones" class="tab-panel">
+      <div class="block">
+        <h2 data-i18n="hob_title">Aficiones</h2>
+        <p data-i18n="hob_intro">
+          Aquí puedes añadir vídeos, fotos y pequeñas historias. Es una de las mejores partes de una web personal.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3 data-i18n="hob_music_title">Música (Guitarra / Voz)</h3>
+          <p data-i18n="hob_music_text">Vídeo embebido de YouTube.</p>
+
+          <!-- Cambia VIDEO_ID_AQUI por el ID real del vídeo -->
+          <div class="video-embed">
+            <iframe
+              id="yt-iframe"
+              src="https://www.youtube.com/embed/VIDEO_ID_AQUI"
+              title="YouTube video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="hob_sport_title">Deporte</h3>
+          <p data-i18n="hob_sport_text">Fotos y resumen de retos (por ejemplo, Ironman).</p>
+          <img src="ironman.jpg" alt="Foto en Ironman" class="img-card" />
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto">
+      <h2 data-i18n="contact_title">Contacto</h2>
+      <p data-i18n="contact_email">Email: borjassm@gmail.com</p>
+      <p data-i18n="contact_linkedin_label">Perfil profesional:</p>
+      <a class="boton-linkedin"
+         href="https://www.linkedin.com/in/borja-saenz-de-santa-maria-canovas"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-i18n="contact_linkedin_btn">
+        Ver LinkedIn
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer_text">Footer de prueba (lo podemos mejorar cuando quieras).</p>
+  </footer>
+
+  <script>
+    // -----------------------------
+    // 1) Tabs / navegación
+    // -----------------------------
+    const navItems = document.querySelectorAll(".nav-item");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    navItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const targetId = item.dataset.tab;
+
+        navItems.forEach(i => i.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+
+        item.classList.add("active");
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add("active");
+      });
+    });
+
+    // -----------------------------
+    // 2) i18n: Español / Inglés
+    // -----------------------------
+    const i18n = {
+      es: {
+        header_title: "¡Hola! Soy Borja Sáenz de Santa María",
+        header_subtitle: "Bienvenido a mi rincón en internet.",
+
+        nav_home: "Inicio",
+        nav_cv: "CV",
+        nav_hobbies: "Aficiones",
+
+        intro_title: "¿Quién soy?",
+        intro_text: "Aquí puedes escribir una breve descripción sobre ti, tus pasiones y lo que estás aprendiendo ahora mismo.",
+        skills_title: "Mis habilidades",
+        skill_1: "Aprendizaje rápido",
+        skill_2: "Entusiasta de la tecnología",
+        skill_3: "Resolución de problemas",
+
+        cv_title: "Currículum",
+        cv_subtitle: "Ingeniero Industrial · Proyectos de Energías Renovables · Hidrógeno Verde y e-Metanol",
+        cv_download_btn: "Descargar CV (PDF)",
+        cv_open_btn: "Abrir PDF",
+        cv_profile_title: "Perfil",
+        cv_profile_p1: "Ingeniero Industrial especializado en combustibles renovables, con más de 4 años de experiencia en el desarrollo y gestión de proyectos industriales de Hidrógeno Verde y e-Metanol en España.",
+        cv_profile_p2: "Experiencia a lo largo de todo el ciclo de vida del proyecto: desde desarrollo greenfield hasta Ready-to-Build, incluyendo tramitación, coordinación FEED, due diligences (técnica, ESG, mercado y legal) y estrategia de negocio.",
+
+        cv_exp_title: "Experiencia",
+        cv_role1_title: "Business Development Manager",
+        cv_role1_meta: "Reolum Renovables SL · Madrid, España · Sep 2024 – Presente",
+        cv_role1_b1: "Reporto al CEO con actualizaciones estructuradas sobre pipeline, hitos y decisiones clave.",
+        cv_role1_b2: "Impulso proyectos greenfield hasta Ready-to-Build, incluyendo FEED y coordinación de due diligences.",
+        cv_role1_b3: "Gestión de portfolio: presupuestos, planning, riesgos y oportunidades en fases tempranas.",
+        cv_role1_b4: "Análisis de mercado y regulación (RFNBO/RED III, FuelEU Maritime, ETS) para marítimo, aviación y química.",
+
+        cv_role2_title: "Project Manager",
+        cv_role2_meta: "Reolum Renovables SL · Madrid, España · Ene 2023 – Sep 2024",
+        cv_role2_b1: "Project Manager de La Robla Green: proyecto integrado de H₂ verde y e-Metanol (140 kt/año).",
+        cv_role2_b2: "Desarrollo desde concepto hasta Ready-to-Build: tramitación, FEED e interfaces con consultores.",
+        cv_role2_b3: "<strong>Logro:</strong> obtención de AAIs para plantas de H₂ y e-Metanol en 10 meses.",
+
+        cv_role3_title: "Project Development",
+        cv_role3_meta: "Reolum Renovables SL · Madrid, España · Sep 2021 – Ene 2023",
+        cv_role3_b1: "Apoyo al desarrollo de una planta de biomasa: site screening, coordinación de consultores y dev budget.",
+        cv_role3_b2: "<strong>Logro:</strong> contribución a la adjudicación de 46,1 MW en la subasta de MITECO.",
+
+        cv_edu_title: "Formación",
+        cv_edu_1: "<strong>Máster Habilitante en Ingeniería Industrial (Organización Industrial)</strong> — UPM (ETSII), Madrid (2019–2021)",
+        cv_edu_2: "<strong>Grado en Tecnologías Industriales</strong> — UPM (ETSII), Madrid (2015–2019)",
+        cv_edu_3: "<strong>Programme Grande École (Low-Carbon Energy Systems)</strong> — Arts et Métiers ParisTech (ENSAM), París (2021)",
+
+        cv_skills_title: "Skills & Expertise",
+        chip_1: "Hidrógeno Verde",
+        chip_2: "e-Metanol",
+        chip_3: "Permitting (ES/EU)",
+        chip_4: "Coordinación FEED",
+        chip_5: "Due diligences",
+        chip_6: "Project controls",
+        chip_7: "RFNBO / RED III",
+        chip_8: "FuelEU Maritime",
+        chip_9: "ETS",
+
+        cv_lang_title: "Idiomas",
+        cv_lang_1: "Español — Nativo",
+        cv_lang_2: "Inglés — Bilingüe",
+        cv_lang_3: "Francés — Intermedio",
+
+        hob_title: "Aficiones",
+        hob_intro: "Aquí puedes añadir vídeos, fotos y pequeñas historias. Es una de las mejores partes de una web personal.",
+        hob_music_title: "Música (Guitarra / Voz)",
+        hob_music_text: "Vídeo embebido de YouTube.",
+        hob_sport_title: "Deporte",
+        hob_sport_text: "Fotos y resumen de retos (por ejemplo, Ironman).",
+
+        contact_title: "Contacto",
+        contact_email: "Email: borjassm@gmail.com",
+        contact_linkedin_label: "Perfil profesional:",
+        contact_linkedin_btn: "Ver LinkedIn",
+
+        footer_text: "Footer de prueba (lo podemos mejorar cuando quieras)."
+      },
+
+      en: {
+        header_title: "Hi! I'm Borja Sáenz de Santa María",
+        header_subtitle: "Welcome to my corner of the internet.",
+
+        nav_home: "Home",
+        nav_cv: "CV",
+        nav_hobbies: "Hobbies",
+
+        intro_title: "About me",
+        intro_text: "Here you can write a short description about yourself, your interests, and what you are currently learning.",
+        skills_title: "My skills",
+        skill_1: "Fast learner",
+        skill_2: "Tech enthusiast",
+        skill_3: "Problem solving",
+
+        cv_title: "Resume",
+        cv_subtitle: "Industrial Engineer · Renewable Energy Projects · Green Hydrogen & e-Methanol",
+        cv_download_btn: "Download CV (PDF)",
+        cv_open_btn: "Open PDF",
+        cv_profile_title: "Profile",
+        cv_profile_p1: "Industrial Engineer specialized in renewable fuels, with 4+ years of experience developing and managing industrial-scale Green Hydrogen and e-Methanol projects in Spain.",
+        cv_profile_p2: "End-to-end exposure across the project lifecycle: from greenfield development to Ready-to-Build, including permitting, FEED coordination, third-party due diligences (technical, ESG, market, legal), and business strategy.",
+
+        cv_exp_title: "Professional Experience",
+        cv_role1_title: "Business Development Manager",
+        cv_role1_meta: "Reolum Renovables SL · Madrid, Spain · Sep 2024 – Present",
+        cv_role1_b1: "Report to the CEO with structured updates on pipeline, milestones, and key decisions.",
+        cv_role1_b2: "Lead greenfield projects through Ready-to-Build, including FEED phases and due diligence coordination.",
+        cv_role1_b3: "Own portfolio planning: budgets, schedules, risks, and early-stage opportunity assessment.",
+        cv_role1_b4: "Market and regulatory analysis (RFNBO/RED III, FuelEU Maritime, ETS) for maritime, aviation and chemicals.",
+
+        cv_role2_title: "Project Manager",
+        cv_role2_meta: "Reolum Renovables SL · Madrid, Spain · Jan 2023 – Sep 2024",
+        cv_role2_b1: "Project Manager for La Robla Green: integrated Green Hydrogen and e-Methanol project (140 kt/y).",
+        cv_role2_b2: "Managed development from concept to Ready-to-Build: permitting, FEED interfaces, and advisor coordination.",
+        cv_role2_b3: "<strong>Achievement:</strong> secured Integrated Environmental Authorizations (AAIs) for both plants in 10 months.",
+
+        cv_role3_title: "Project Development",
+        cv_role3_meta: "Reolum Renovables SL · Madrid, Spain · Sep 2021 – Jan 2023",
+        cv_role3_b1: "Supported development of a biomass power plant: site screening, consultant coordination, and development budget.",
+        cv_role3_b2: "<strong>Achievement:</strong> contributed to the award of 46.1 MW in MITECO’s renewable energy auction.",
+
+        cv_edu_title: "Education",
+        cv_edu_1: "<strong>MSc Industrial Engineering (Industrial Organization)</strong> — UPM (ETSII), Madrid (2019–2021)",
+        cv_edu_2: "<strong>BSc Industrial Engineering Technologies</strong> — UPM (ETSII), Madrid (2015–2019)",
+        cv_edu_3: "<strong>Grande École Programme (Low-Carbon Energy Systems)</strong> — Arts et Métiers ParisTech (ENSAM), Paris (2021)",
+
+        cv_skills_title: "Skills & Expertise",
+        chip_1: "Green Hydrogen",
+        chip_2: "e-Methanol",
+        chip_3: "Permitting (Spain & EU)",
+        chip_4: "FEED coordination",
+        chip_5: "Due diligences",
+        chip_6: "Project controls",
+        chip_7: "RFNBO / RED III",
+        chip_8: "FuelEU Maritime",
+        chip_9: "ETS",
+
+        cv_lang_title: "Languages",
+        cv_lang_1: "Spanish — Native",
+        cv_lang_2: "English — Bilingual",
+        cv_lang_3: "French — Intermediate",
+
+        hob_title: "Hobbies",
+        hob_intro: "Here you can add videos, photos, and short stories. This is one of the best parts of a personal website.",
+        hob_music_title: "Music (Guitar / Voice)",
+        hob_music_text: "Embedded YouTube video.",
+        hob_sport_title: "Sports",
+        hob_sport_text: "Photos and a short summary of challenges (e.g., Ironman).",
+
+        contact_title: "Contact",
+        contact_email: "Email: borjassm@gmail.com",
+        contact_linkedin_label: "Professional profile:",
+        contact_linkedin_btn: "Open LinkedIn",
+
+        footer_text: "Sample footer (we can improve it whenever you want)."
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+
+      const btnEs = document.getElementById("btn-es");
+      const btnEn = document.getElementById("btn-en");
+      btnEs.classList.toggle("active", lang === "es");
+      btnEn.classList.toggle("active", lang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        const value = i18n[lang][key];
+        if (value === undefined) return;
+
+        if (typeof value === "string" && value.includes("<")) el.innerHTML = value;
+        else el.textContent = value;
+      });
+
+      localStorage.setItem("lang", lang);
+    }
+
+    document.getElementById("btn-es").addEventListener("click", () => setLanguage("es"));
+    document.getElementById("btn-en").addEventListener("click", () => setLanguage("en"));
+
+    const savedLang = localStorage.getItem("lang") || "es";
+    setLanguage(savedLang);
+  </script>
+
+  <script>
+    // Tabs / navegación
+    const navItems = document.querySelectorAll(".nav-item");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    navItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const targetId = item.dataset.tab;
+
+        navItems.forEach(i => i.classList.remove("active"));
+        panels.forEach(p => p.classList.remove("active"));
+
+        item.classList.add("active");
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
